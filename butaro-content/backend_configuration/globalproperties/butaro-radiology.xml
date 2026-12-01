@@ -1,0 +1,12 @@
+<config>
+    <globalProperties>
+
+        <!-- RWA-1141: Butaro reports breast ultrasound with the Diagnostic Breast Ultrasound Report Form
+             (htmlforms/breast_ultrasound_report.xml) in place of the report editor -->
+        <globalProperty>
+            <property>rwandaemr.radiology.reportForms</property>
+            <value>a03b81cc-851f-491c-aca8-7d9eaba23a19:cfca9ba7-a815-55df-b904-c7673ef15237</value>
+        </globalProperty>
+
+    </globalProperties>
+</config>
