@@ -28,16 +28,11 @@
         </globalProperty>
 
         <!-- Lab result SMS (RWA-1077): sent by lab staff with "Notify Patient" on the lab orders page.
-             The SMS gateway credentials (rbcmessaging.mohpih.*) are set on each server, not here. -->
+             It is sent through rbcmessaging, whose rbcmessaging.gateway (fdibiz or intouch) and gateway
+             credentials (rbcmessaging.mohpih.* or rbcmessaging.intouch.*) are set on each server, not here. -->
         <globalProperty>
             <property>rwandaemr.labNotification.enabled</property>
             <value>true</value>
-        </globalProperty>
-
-        <globalProperty>
-            <!-- rbcmessaging: MOH FDI Biz API with the rbcmessaging.mohpih.* settings; intouch: direct InTouch gateway -->
-            <property>rwandaemr.labNotification.provider</property>
-            <value>rbcmessaging</value>
         </globalProperty>
 
         <globalProperty>
