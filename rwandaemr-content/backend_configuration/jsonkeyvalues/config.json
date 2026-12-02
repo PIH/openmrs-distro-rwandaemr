@@ -12,5 +12,6 @@
   "personAttribute.fathersName.uuid": "${personAttribute.fathersName.uuid}",
   "personAttribute.religion.uuid": "${personAttribute.religion.uuid}",
   "personAttribute.profession.uuid": "${personAttribute.profession.uuid}",
-  "personAttribute.educationLevel.uuid": "${personAttribute.educationLevel.uuid}"
+  "personAttribute.educationLevel.uuid": "${personAttribute.educationLevel.uuid}",
+  "pathology.orderType.uuid": "fe7aad7e-c224-4f56-878e-7d7309a6d3c3"
 }

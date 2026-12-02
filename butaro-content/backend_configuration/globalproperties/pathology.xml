@@ -1,0 +1,23 @@
+<config>
+    <globalProperties>
+
+        <!-- Concept: Pathology orderables -->
+        <globalProperty>
+            <property>rwandaemr.pathology.orderables</property>
+            <value>cd80eb1d-6f08-4e12-aa5a-a36c12203d2e</value>
+        </globalProperty>
+
+        <!-- Logo printed at the top of the pathology report, an image of the rwandaemr module -->
+        <globalProperty>
+            <property>rwandaemr.pathology.reportLogo</property>
+            <value>images/butaro-logo.png</value>
+        </globalProperty>
+
+        <!-- RWA-1111: the SMS sent when a pathologist signs a case out; the hospital's name is added on a second line -->
+        <globalProperty>
+            <property>rwandaemr.pathology.resultSmsTemplate</property>
+            <value>Ibitaro birakumenyesha ko igisubizo cya Laboratwari (ikizamini) watanze cyo gusuzuma uburwayi cyabonetse. Igihe cya randevu nikigera, muzajya ku bitaro byabafatiye ikizamini bikumenyeshe igisubizo cyanyu, banakubwire igikurikiraho niba ari ngombwa.</value>
+        </globalProperty>
+
+    </globalProperties>
+</config>
