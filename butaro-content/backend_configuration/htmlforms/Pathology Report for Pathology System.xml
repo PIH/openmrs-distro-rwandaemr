@@ -612,7 +612,6 @@ $j("#hivstatusentry").show();
 	}
 </script>
 
-   <postSubmissionAction class="org.openmrs.module.rbcmessaging.util.SendOncologyPathologyResultMessageOnHtmlFormSubmissionAction"/>
     <div class="flexView">
         <img src="/openmrs/moduleResources/rwandareports/images/pihHands.png" height="65"></img>
         <h2>Inshuti Mu Buzima - PIH Rwanda<br/>Oncology Program: Pathology Report</h2>

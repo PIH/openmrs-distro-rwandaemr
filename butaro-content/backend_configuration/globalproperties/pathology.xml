@@ -13,5 +13,11 @@
             <value>images/butaro-logo.png</value>
         </globalProperty>
 
+        <!-- RWA-1111: the SMS sent when a pathologist signs a case out; the hospital's name is added on a second line -->
+        <globalProperty>
+            <property>rwandaemr.pathology.resultSmsTemplate</property>
+            <value>Ibitaro birakumenyesha ko igisubizo cya Laboratwari (ikizamini) watanze cyo gusuzuma uburwayi cyabonetse. Igihe cya randevu nikigera, muzajya ku bitaro byabafatiye ikizamini bikumenyeshe igisubizo cyanyu, banakubwire igikurikiraho niba ari ngombwa.</value>
+        </globalProperty>
+
     </globalProperties>
 </config>
