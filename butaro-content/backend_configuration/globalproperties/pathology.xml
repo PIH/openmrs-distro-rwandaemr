@@ -7,5 +7,11 @@
             <value>cd80eb1d-6f08-4e12-aa5a-a36c12203d2e</value>
         </globalProperty>
 
+        <!-- Logo printed at the top of the pathology report, an image of the rwandaemr module -->
+        <globalProperty>
+            <property>rwandaemr.pathology.reportLogo</property>
+            <value>images/butaro-logo.png</value>
+        </globalProperty>
+
     </globalProperties>
 </config>
