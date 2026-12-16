@@ -1,0 +1,40 @@
+{
+  "pathology.requestForm.resource": "file:configuration/htmlforms/oncology---pathology-specimen-submission.xml",
+  "pathology.reportForm.uuid": "17c48a32-d7d3-4b4e-bb2e-9b730e030070",
+  "pathology.request.facility.concept": "3c9331e3-d02c-4b7d-840e-59e2d8ab7dff",
+  "pathology.request.hospitalOfOrigin.concept": "e94e52a3-2d21-4809-9310-797b36877f38",
+  "pathology.request.hospitalOfOriginNonCoded.concept": "9fe00f19-5a3d-4b92-b457-dcf11519c431",
+  "pathology.request.specimen.concept": "c475a604-250d-44f1-bd31-475b98cd5411",
+  "pathology.request.specimenNonCoded.concept": "14289de0-b5a9-44ca-9bb6-b90cb153ee55",
+  "pathology.request.otherTestsRequested.concept": "3ce1654a-26fe-102b-80cb-0017a47871b2",
+  "pathology.request.surgeryDate.concept": "e0436a5b-dc19-4cb9-ac1b-acc005272c08",
+  "pathology.request.clinicalInformationQuestions": {
+    "226ed7ad-b776-4b99-966d-fd818d3302c2": "Diagnosis",
+    "bb42692c-7721-42fd-8d6d-6583585c2ce1": "Physical exam findings",
+    "5523d50e-9532-440e-bff0-5697cf61e5fc": "Labs",
+    "3866b7eb-4d99-4bc0-a817-f7a644d444f2": "Radiology",
+    "9e74aa34-fc7e-4705-85d2-875818d2395d": "Operative findings"
+  },
+  "pathology.request.specimenGroupLetters": {
+    "a967b0ce-1f05-473e-9d6e-c38308b23e25": "A",
+    "ec714e68-d257-4319-aae7-76ae2ceb1f2c": "B",
+    "1ce6c679-c895-4007-815a-b778e462f526": "C",
+    "057c58a8-2623-4374-a288-c0d62d5b4318": "D"
+  },
+  "pathology.report.printConcepts": {
+    "accessionNumber": "0e466f59-8070-45b5-97d1-575ec5cfd85d",
+    "surgeryDate": "e0436a5b-dc19-4cb9-ac1b-acc005272c08",
+    "receptionDate": "3928b7fc-b3ae-40a5-846f-d480120b04f6",
+    "sendingPhysician": "0a4a22db-0e82-4669-9aba-086d841505b5",
+    "sendingFacility": "7c4650ee-45d5-435a-b968-511ef127a016",
+    "organSystem": "b88f9524-6b39-41b3-9b3a-f9a7a4b08fed",
+    "organ": "488fe4a2-7903-41da-b21e-fb236a1ee356",
+    "specimenDetail": "e99170a5-f46b-490b-8fbb-bb9eacba3500",
+    "procedure": "66ad3230-59b2-4232-821e-a9ae86819e03",
+    "grossDescription": "1e97a4d3-1691-4fb7-be78-18e526e82b0b",
+    "additionalStains": "49635425-9696-4a23-a65e-3f9463025d3e",
+    "microscopicExamination": "5d149510-0767-4da7-82cd-be406b34877d",
+    "conclusion": "3cdc5938-26fe-102b-80cb-0017a47871b2",
+    "comment": "e85305cf-ad93-4d1a-881e-53faf715fa8f"
+  }
+}
