@@ -1,0 +1,27 @@
+{
+  "cytology.requestForm.resource": "file:configuration/htmlforms/cytology-request.xml",
+  "cytology.reportForm.uuid": "b756a8e7-6adc-4124-b507-a25d1c5bdb41",
+  "cytology.request.specimen.concept": "28c73d7e-2b25-49aa-85f2-b06a51485792",
+  "cytology.request.specimenNonCoded.concept": "dae58e5e-87a4-4012-8efa-abb3bd001093",
+  "cytology.request.clinicalInformationQuestions": {
+    "ad76ab7c-22fb-478a-84de-5bb4d347f5ed": "Clinical suspicion",
+    "1ac0f955-5d82-4728-b817-87f060973d61": "Clinical notes",
+    "956418e0-e80e-48a4-8499-113412c3b481": "Prior imaging or pathology findings"
+  },
+  "cytology.report.printConcepts": {
+    "specimenSource": "28c73d7e-2b25-49aa-85f2-b06a51485792",
+    "collectionDate": "6938f131-9d6f-4bda-a6b2-d791ce5104bd",
+    "clinicalHistory": "324a6057-613c-4f1d-8f13-9b813e0548ff",
+    "specimenAdequacy": "751c80a0-5897-4ae4-a9cc-2a2d32db3a86",
+    "macroscopicDescription": "9d5954c0-32df-4128-a629-f5f29d48fec3",
+    "microscopicFindings": "d323437e-f416-419a-a4da-f525ab4a40cd",
+    "conclusion": "1273ce3d-ee1d-43c0-aadc-3adebed76877",
+    "labTestsComments": "e6d11ed1-f1e6-4ba6-be15-30dcbab2987d",
+    "cellCountComments": "55f6b13e-4f2a-444a-ac16-331eecb27c10",
+    "redBloodCells": "24d07feb-5bfd-4d86-862d-16bc252fe264",
+    "whiteBloodCells": "c981e2a2-cb68-48b8-8677-be57e8f2d93a",
+    "platelets": "85c3738f-aa25-4bf3-a07d-70bdcf3c592e",
+    "pbfConclusion": "c79e356e-0670-463a-8d1b-732a1a306dc2"
+  },
+  "cytology.report.cellCountTest.concept": "70a5201a-7f45-4e78-bc04-9af465e194f3"
+}

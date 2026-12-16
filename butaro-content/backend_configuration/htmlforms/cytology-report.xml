@@ -1,0 +1,177 @@
+<htmlform
+    htmlformUuid="84e5d625-e30f-4732-8b89-612bf52a66f1"
+    formUuid="b756a8e7-6adc-4124-b507-a25d1c5bdb41"
+    formName="Cytopathology and PBF Report"
+    formDescription="Cytopathology and peripheral blood film report, entered from the cytology queue (RWA-1158)"
+    formVersion="1.0"
+    formEncounterType="b1c2d207-7221-4c23-b580-6c5de5385847"
+    formPublished="true"
+    formRetired="false"
+>
+    <!-- RWA-1158: saving this report moves its case on the cytology queue to "Under review". The pathologist signs it
+         out with the "Sign out" button of the queue, after which only a user who can sign out may change it. -->
+    <macros>
+        @ACCESSION_NUMBER@ = 0e466f59-8070-45b5-97d1-575ec5cfd85d
+        @CLINICAL_HISTORY@ = 324a6057-613c-4f1d-8f13-9b813e0548ff
+        @SPECIMEN_ADEQUACY@ = 751c80a0-5897-4ae4-a9cc-2a2d32db3a86
+        @ADEQUATE@ = 174d9167-4385-46b4-8299-9c1c781141a1
+        @LIMITED@ = 43972677-1938-4735-a4dd-3343e8ca02ec
+        @UNSATISFACTORY@ = 09c15ebf-9698-47c4-b565-e6711f774339
+        @MACROSCOPIC@ = 9d5954c0-32df-4128-a629-f5f29d48fec3
+        @MICROSCOPIC@ = d323437e-f416-419a-a4da-f525ab4a40cd
+        @CONCLUSION@ = 1273ce3d-ee1d-43c0-aadc-3adebed76877
+        @LAB_TESTS_COMMENTS@ = e6d11ed1-f1e6-4ba6-be15-30dcbab2987d
+        @CELL_COUNT_COMMENTS@ = 55f6b13e-4f2a-444a-ac16-331eecb27c10
+        @PBF_RBC@ = 24d07feb-5bfd-4d86-862d-16bc252fe264
+        @PBF_WBC@ = c981e2a2-cb68-48b8-8677-be57e8f2d93a
+        @PBF_PLATELETS@ = 85c3738f-aa25-4bf3-a07d-70bdcf3c592e
+        @PBF_CONCLUSION@ = c79e356e-0670-463a-8d1b-732a1a306dc2
+    </macros>
+
+    <style>
+        form fieldset { display: block; }
+        fieldset legend { font-weight: bold; padding: 10px; background-color: #f0f0f0; border: 1px solid #ccc;
+            border-radius: 5px; margin-bottom: 5px; display: block; }
+        .section-container { background: #F2F2F2; box-shadow: 3px 3px 3px 1px rgba(0, 0, 0, 0.2);
+            padding: 10px 5px 10px 15px; line-height: 1.5em; }
+        form input[type="radio"], .form input[type="radio"] { float: none; display: inline-block; }
+        .side-by-side label { display: inline-block; margin-right: 1em; }
+        .flexView { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1em; }
+        .note { font-size: 0.9em; color: #607d8b; }
+        .hasDatepicker { min-width: 120px; margin-top: 0px; }
+    </style>
+
+    <h2>Cytopathology / PBF Report</h2>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="PATIENT AND CASE">
+        <div class="section-container">
+            <table border="2" cellspacing="0" cellpadding="6" width="100%">
+                <tr>
+                    <td>
+                        <b>MRN / hospital ID:</b>
+                        <lookup class="value" expression="patientIdentifiers.get(&quot;IMB Primary Care Registration ID&quot;)" />
+                    </td>
+                    <td>
+                        <p class="flexView">
+                            <label>Report date:</label>
+                            <encounterDate id="encounterDate" default="today" />
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Patient name:
+                        <lookup class="value" expression="patient.personName.fullName" />
+                    </td>
+                    <td>
+                        Date of birth:
+                        <lookup class="value" expression="patient.birthdate" />
+                        Gender:
+                        <lookup class="value" expression="patient.gender" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Location:
+                        <encounterLocation id="encounterLocation" default="SessionAttribute:emrContext.sessionLocationId" />
+                    </td>
+                    <td>
+                        Accession number:
+                        <obs id="accessionNumber" conceptId="$@ACCESSION_NUMBER@" />
+                    </td>
+                </tr>
+                <tr>
+                    <!-- The cytology case this report is for; choosing it fills the accession number and the clinical
+                         history given on the request -->
+                    <td colspan="2">
+                        Cytology case:
+                        <pathologyCase kind="CYTOLOGY" accessionNumberField="accessionNumber"
+                                       clinicalInformationField="clinicalHistory"/>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="1. CYTOPATHOLOGY REPORT">
+        <div class="section-container">
+            <p>
+                Clinical history / diagnostic suspicion:<br/>
+                <obs id="clinicalHistory" conceptId="$@CLINICAL_HISTORY@" style="textarea" rows="4" cols="80" />
+            </p>
+            <p class="side-by-side">
+                Specimen adequacy:
+                <obs conceptId="$@SPECIMEN_ADEQUACY@" style="radio"
+                     answerConceptIds="$@ADEQUATE@,$@LIMITED@,$@UNSATISFACTORY@"
+                     answerLabels="Adequate,Limited,Unsatisfactory" />
+            </p>
+            <p>
+                Macroscopic description:<br/>
+                <obs conceptId="$@MACROSCOPIC@" style="textarea" rows="4" cols="80" />
+            </p>
+            <p>
+                Microscopic findings:<br/>
+                <obs conceptId="$@MICROSCOPIC@" style="textarea" rows="4" cols="80" />
+            </p>
+            <p>
+                Conclusion / diagnostic interpretation / cytologic category:<br/>
+                <obs conceptId="$@CONCLUSION@" style="textarea" rows="4" cols="80" />
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="2. MICROBIOLOGY AND BIOCHEMISTRY OF BODY FLUID">
+        <div class="section-container">
+            <!-- The results the lab reported for the microbiology and biochemistry tests of the request, read only -->
+            <cytologyLabResults results="microbiologyAndBiochemistry"/>
+            <p>
+                Comments:<br/>
+                <obs conceptId="$@LAB_TESTS_COMMENTS@" style="textarea" rows="3" cols="80" />
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="3. FLUID CELL COUNT AND DIFFERENTIAL">
+        <div class="section-container">
+            <!-- The results the lab reported for the cell count (RLTC-HEMA-092) of the request, read only -->
+            <cytologyLabResults results="cellCount"/>
+            <p>
+                Comments:<br/>
+                <obs conceptId="$@CELL_COUNT_COMMENTS@" style="textarea" rows="3" cols="80" />
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="4. PERIPHERAL BLOOD FILM (PBF) MORPHOLOGY">
+        <div class="section-container">
+            <p>
+                Red blood cells:<br/>
+                <obs conceptId="$@PBF_RBC@" style="textarea" rows="2" cols="80" />
+            </p>
+            <p>
+                White blood cells:<br/>
+                <obs conceptId="$@PBF_WBC@" style="textarea" rows="2" cols="80" />
+            </p>
+            <p>
+                Platelets:<br/>
+                <obs conceptId="$@PBF_PLATELETS@" style="textarea" rows="2" cols="80" />
+            </p>
+            <p>
+                PBF conclusion:<br/>
+                <obs conceptId="$@PBF_CONCLUSION@" style="textarea" rows="3" cols="80" />
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="REPORTING">
+        <div class="section-container">
+            <p>
+                Reporting pathologist:<br/>
+                <encounterProvider role="Pathologist" default="currentUser" />
+            </p>
+        </div>
+    </section>
+
+    <submit />
+    <encounterVoided/>
+</htmlform>

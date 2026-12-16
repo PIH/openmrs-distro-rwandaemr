@@ -1,0 +1,277 @@
+<htmlform
+    htmlformUuid="19d7ccc4-48bc-4356-9ec3-f1e8a5f2550e"
+    formUuid="35d1a52d-a2e8-4f33-a3cd-48e01dd28681"
+    formName="Cytopathology and PBF Request"
+    formDescription="Extravascular body fluid analysis, FNA and peripheral blood film request (RWA-1157)"
+    formVersion="1.0"
+    formEncounterType="4d912ae2-26fe-102b-80cb-0017a47871b2"
+    formPublished="true"
+    formRetired="false"
+>
+    <!-- RWA-1157: the cytopathology tests are pathology orders, in the Cytology orderables concept set, and go to the
+         cytology queue. The microbiology, biochemistry and hematology tests are lab orders and go to the lab queue.
+         The tests are billed by the billing module when their orders are saved, so this form has no billing action. -->
+    <macros>
+        @SPECIMEN_SOURCE@ = 28c73d7e-2b25-49aa-85f2-b06a51485792
+        @SPECIMEN_SOURCE_DETAILS@ = dae58e5e-87a4-4012-8efa-abb3bd001093
+        @COLLECTION_DATETIME@ = 6938f131-9d6f-4bda-a6b2-d791ce5104bd
+        @CLINICAL_SUSPICION@ = ad76ab7c-22fb-478a-84de-5bb4d347f5ed
+        @CLINICAL_NOTES@ = 1ac0f955-5d82-4728-b817-87f060973d61
+        @PRIOR_FINDINGS@ = 956418e0-e80e-48a4-8499-113412c3b481
+
+        @CSF@ = ecc902b3-658f-4096-be3d-e96588da1822
+        @PLEURAL_FLUID@ = f2eb659f-b0e3-4abd-9f94-786e8eb4041b
+        @PERITONEAL_FLUID@ = 7054d9fc-f2ab-4a81-9c57-92498eddd09e
+        @PERICARDIAL_FLUID@ = ed415fd6-abbe-4ada-9355-f7add399500c
+        @SYNOVIAL_FLUID@ = 038b8221-7d16-4875-b64f-5b53abf3361e
+        @FNA@ = 92b52929-34c8-461d-9ec8-4815fc8123fe
+        @PBF@ = a81c72e2-eedd-4ce3-a7b9-04b214bc5bec
+        @OTHER_NON_CODED@ = 3cee7fb4-26fe-102b-80cb-0017a47871b2
+
+        @INFECTION@ = 4372dbc3-265a-4594-9ff8-a56e8a3f77c0
+        @MALIGNANCY@ = 6a76dae2-d82a-4705-8003-f209760a0b5b
+        @HEMORRHAGE@ = 6b5d53de-fbc7-41f3-9041-0ccba50ccfda
+        @INFLAMMATION@ = 2e302694-c1b5-4761-bfc7-016a0a5a7067
+    </macros>
+
+    <style>
+        .field-error { color: #ff6666; font-size: 1.1em; display: block; }
+        form fieldset { display: block; }
+        fieldset legend { font-weight: bold; padding: 10px; background-color: #f0f0f0; border: 1px solid #ccc;
+            border-radius: 5px; margin-bottom: 5px; display: block; }
+        .section-container { background: #F2F2F2; box-shadow: 3px 3px 3px 1px rgba(0, 0, 0, 0.2);
+            padding: 10px 5px 10px 15px; line-height: 1.5em; }
+        .section-container label { margin: 0px; }
+        form input[type="radio"], .form input[type="radio"],
+        form input[type="checkbox"], .form input[type="checkbox"] { float: none; display: inline-block; vertical-align: middle; }
+        .answer-choice { display: inline-block; margin-right: 1.5em; white-space: nowrap; }
+        .side-by-side label { display: inline-block; margin-right: 1em; }
+        .flexView { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 1em; }
+        .test-columns { display: flex; flex-wrap: wrap; gap: 1em 3em; }
+        .test-columns > div { min-width: 320px; }
+        .test-group-title { font-weight: bold; margin-top: 0.5em; }
+        .test-group-note { font-size: 0.9em; color: #607d8b; }
+        .reminder { border: 1px solid #e0a800; background: #fff8e1; padding: 8px 12px; margin-top: 1em; }
+        .hasDatepicker { min-width: 120px; margin-top: 0px; }
+        .hfe-hours, .hfe-minutes, .hfe-seconds { width: 70px; min-width: 70px; margin: 0px 10px; }
+    </style>
+
+    <script>
+        $j(function() {
+            // A request needs at least one test, of any kind
+            beforeSubmit.push(function() {
+                if ($j('#requestedTests input[id^="order_toggle_"]:checked').length == 0) {
+                    $j('#testsError').show();
+                    $j('html, body').animate({ scrollTop: $j('#requestedTests').offset().top - 100 }, 300);
+                    return false;
+                }
+                $j('#testsError').hide();
+                return true;
+            });
+        });
+    </script>
+
+    <h2>Cytopathology and PBF Request - Extravascular Body Fluid Analysis</h2>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="1. PATIENT DEMOGRAPHICS &amp; SPECIMEN DETAILS">
+        <div class="section-container">
+            <table border="2" cellspacing="0" cellpadding="6" width="100%">
+                <tr>
+                    <td>
+                        <b>Hospital / MRN number:</b>
+                        <lookup class="value" expression="patientIdentifiers.get(&quot;IMB Primary Care Registration ID&quot;)" />
+                    </td>
+                    <td>
+                        <p class="flexView">
+                            <label>Date:</label>
+                            <encounterDate id="encounterDate" default="today" />
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Patient full name:
+                        <lookup class="value" expression="patient.personName.fullName" />
+                    </td>
+                    <td>
+                        Date of birth:
+                        <lookup class="value" expression="patient.birthdate" />
+                        Gender:
+                        <lookup class="value" expression="patient.gender" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Ward / clinic / location:
+                        <encounterLocation id="encounterLocation" default="SessionAttribute:emrContext.sessionLocationId" />
+                    </td>
+                    <td>
+                        Ordering clinician:
+                        <encounterProvider default="currentUser" />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <p class="flexView">
+                            Date and time of collection:
+                            <obs conceptId="$@COLLECTION_DATETIME@" allowTime="true" allowFutureDates="true" required="true" />
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="2. SPECIMEN SOURCE (check one only)">
+        <div class="section-container">
+            <p class="side-by-side">
+                <obs id="specimenSource" conceptId="$@SPECIMEN_SOURCE@" style="radio" required="true"
+                     answerConceptIds="$@CSF@,$@PLEURAL_FLUID@,$@PERITONEAL_FLUID@,$@PERICARDIAL_FLUID@,$@SYNOVIAL_FLUID@,$@FNA@,$@PBF@,$@OTHER_NON_CODED@"
+                     answerLabels="Cerebrospinal fluid (CSF),Pleural fluid,Peritoneal (ascitic) fluid,Pericardial fluid,Synovial (joint) fluid,FNA,PBF,Other fluid source" />
+            </p>
+            <p class="flexView">
+                Specify:
+                <obs id="specimenDetails" conceptId="$@SPECIMEN_SOURCE_DETAILS@" size="50" />
+                <span class="test-group-note">Left or right for a pleural fluid, the joint for a synovial fluid, or the other fluid source</span>
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="3. CLINICAL HISTORY &amp; DIAGNOSIS">
+        <div class="section-container">
+            <p class="side-by-side">
+                <b>Clinical suspicion:</b>
+                <span class="answer-choice"><obs conceptId="$@CLINICAL_SUSPICION@" answerConceptId="$@INFECTION@" answerLabel="Infection / sepsis" style="checkbox" /></span>
+                <span class="answer-choice"><obs conceptId="$@CLINICAL_SUSPICION@" answerConceptId="$@MALIGNANCY@" answerLabel="Malignancy" style="checkbox" /></span>
+                <span class="answer-choice"><obs conceptId="$@CLINICAL_SUSPICION@" answerConceptId="$@HEMORRHAGE@" answerLabel="Hemorrhage" style="checkbox" /></span>
+                <span class="answer-choice"><obs conceptId="$@CLINICAL_SUSPICION@" answerConceptId="$@INFLAMMATION@" answerLabel="Inflammation / autoimmune" style="checkbox" /></span>
+            </p>
+            <p>
+                Relevant presentation / clinical notes:<br/>
+                <obs conceptId="$@CLINICAL_NOTES@" style="textarea" rows="3" cols="80" />
+            </p>
+            <p>
+                Prior diagnostic imaging or pathology findings:<br/>
+                <obs conceptId="$@PRIOR_FINDINGS@" style="textarea" rows="3" cols="80" />
+            </p>
+        </div>
+    </section>
+
+    <section sectionTag="fieldset" headerTag="legend" headerStyle="title" headerCode="4. LABORATORY TESTS ORDERED (check all requested panels)">
+        <div class="section-container" id="requestedTests">
+            <span id="testsError" class="field-error" style="display: none;">Check at least one test</span>
+            <div class="test-columns">
+                <div>
+                    <div class="test-group-title">Cytopathology</div>
+                    <div class="test-group-note">Sterile container without additive. Goes to the cytology queue.</div>
+                <div id="cytopathologyTests">
+                    <order orderType="fe7aad7e-c224-4f56-878e-7d7309a6d3c3" onLoadFunction="renderOrderWidgetAsCheckboxes">
+                        <orderTemplate>
+                            <orderProperty name="concept" label="Test" style="dropdown">
+                                <option value="7d279ce3-be97-5619-a778-1f15d10ff9b9" label="RLTC-ANPA-007 Cytopathology of body fluids"/>
+                                <option value="fae480e4-de7a-53a0-a486-760bc8c7d460" label="RLTC-ANPA-008 Cytopathology - FNA"/>
+                                <option value="6c967ed5-e5d3-5ddd-a285-1046e1a38ba7" label="RLTC-ANPA-009 Diff-quick stain (fluid or PBF)"/>
+                            </orderProperty>
+                            <orderProperty name="urgency" value="ROUTINE">
+                                <option value="ROUTINE" label="Routine"/>
+                            </orderProperty>
+                            <div style="display:none;">
+                                <orderProperty name="action" label="Action" value="NEW">
+                                    <option value="NEW" label="New Order"/>
+                                </orderProperty>
+                                <orderProperty name="previousOrder"/>
+                                <orderProperty name="careSetting" value="OUTPATIENT"/>
+                            </div>
+                        </orderTemplate>
+                    </order>
+                </div>
+                </div>
+                <div>
+                    <div class="test-group-title">Microbiology</div>
+                    <div class="test-group-note">Sterile container without additive. Goes to the lab queue.</div>
+                <div id="microbiologyTests">
+                    <order orderType="52a447d3-a64a-11e3-9aeb-50e549534c5e" onLoadFunction="renderOrderWidgetAsCheckboxes">
+                        <orderTemplate>
+                            <orderProperty name="concept" label="Test" style="dropdown">
+                                <option value="20df9c6b-f55a-5cc4-99dc-6f3f7a865fed" label="RLTC-BACT-008 / 005 / 002 Gram stain, culture and antibiogram"/>
+                                <option value="9fec735c-e2ad-429e-868c-455eca04d643" label="RLTC-MOLE-006 GeneXpert / TB"/>
+                            </orderProperty>
+                            <orderProperty name="urgency" value="ROUTINE">
+                                <option value="ROUTINE" label="Routine"/>
+                            </orderProperty>
+                            <div style="display:none;">
+                                <orderProperty name="action" label="Action" value="NEW">
+                                    <option value="NEW" label="New Order"/>
+                                </orderProperty>
+                                <orderProperty name="previousOrder"/>
+                                <orderProperty name="careSetting" value="OUTPATIENT"/>
+                            </div>
+                        </orderTemplate>
+                    </order>
+                </div>
+                </div>
+                <div>
+                    <div class="test-group-title">Biochemistry</div>
+                    <div class="test-group-note">Plain red top tube. Goes to the lab queue.</div>
+                <div id="biochemistryTests">
+                    <order orderType="52a447d3-a64a-11e3-9aeb-50e549534c5e" onLoadFunction="renderOrderWidgetAsCheckboxes">
+                        <orderTemplate>
+                            <orderProperty name="concept" label="Test" style="dropdown">
+                                <option value="3cd49bf8-26fe-102b-80cb-0017a47871b2" label="RLTC-CHEM-018 Albumin"/>
+                                <option value="3cd4e194-26fe-102b-80cb-0017a47871b2" label="RLTC-CHEM-102 Glucose"/>
+                                <option value="3cd3bd5a-26fe-102b-80cb-0017a47871b2" label="RLTC-CHEM-200 Total protein"/>
+                                <option value="3cd698fe-26fe-102b-80cb-0017a47871b2" label="RLTC-CHEM-125 Lactate dehydrogenase (LDH)"/>
+                                <option value="e3cf2e69-c5b5-49e7-819e-15daaf41d2f1" label="RLTC-CHEM-025 Amylase (pleural / peritoneal)"/>
+                            </orderProperty>
+                            <orderProperty name="urgency" value="ROUTINE">
+                                <option value="ROUTINE" label="Routine"/>
+                            </orderProperty>
+                            <div style="display:none;">
+                                <orderProperty name="action" label="Action" value="NEW">
+                                    <option value="NEW" label="New Order"/>
+                                </orderProperty>
+                                <orderProperty name="previousOrder"/>
+                                <orderProperty name="careSetting" value="OUTPATIENT"/>
+                            </div>
+                        </orderTemplate>
+                    </order>
+                </div>
+                </div>
+                <div>
+                    <div class="test-group-title">Hematology</div>
+                    <div class="test-group-note">Purple / lavender EDTA tube. Goes to the lab queue; the result is also printed on the cytology report.</div>
+                <div id="hematologyTests">
+                    <order orderType="52a447d3-a64a-11e3-9aeb-50e549534c5e" onLoadFunction="renderOrderWidgetAsCheckboxes">
+                        <orderTemplate>
+                            <orderProperty name="concept" label="Test" style="dropdown">
+                                <option value="70a5201a-7f45-4e78-bc04-9af465e194f3" label="RLTC-HEMA-092 Total nucleated cell count (TNC) and differential"/>
+                            </orderProperty>
+                            <orderProperty name="urgency" value="ROUTINE">
+                                <option value="ROUTINE" label="Routine"/>
+                            </orderProperty>
+                            <div style="display:none;">
+                                <orderProperty name="action" label="Action" value="NEW">
+                                    <option value="NEW" label="New Order"/>
+                                </orderProperty>
+                                <orderProperty name="previousOrder"/>
+                                <orderProperty name="careSetting" value="OUTPATIENT"/>
+                            </div>
+                        </orderTemplate>
+                    </order>
+                </div>
+                </div>
+            </div>
+            <div class="reminder">
+                <b>Critical pre-analytical bedside reminders</b>
+                <ol>
+                    <li>Label every container immediately at the bedside with 2 unique patient identifiers, date/time, and sample fluid source.</li>
+                    <li>NEVER use EDTA (purple top) for biochemistry or microbiology panels; it alters chemical values and inhibits bacterial growth.</li>
+                    <li>Prompt transport: deliver cytopathology samples to the laboratory immediately. Do NOT add fixative unless pre-arranged.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <submit />
+    <encounterVoided/>
+</htmlform>

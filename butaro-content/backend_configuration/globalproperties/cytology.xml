@@ -1,0 +1,11 @@
+<config>
+    <globalProperties>
+
+        <!-- RWA-1153: the tests of this concept set are pathology orders that go to the cytology queue (CT accession numbers) -->
+        <globalProperty>
+            <property>rwandaemr.cytology.orderables</property>
+            <value>b7b13145-f60a-4d9a-b6d3-068cd13cf809</value>
+        </globalProperty>
+
+    </globalProperties>
+</config>
