@@ -12,6 +12,12 @@
             <value>DX,CT,US</value>
         </globalProperty>
 
+        <!-- RWA-1132: new lab test orders send the patient to this Laboratory login location (same uuid at every site) -->
+        <globalProperty>
+            <property>rwandaemr.queue.laboratoryServicePoint</property>
+            <value>320a7c98-78f3-4e6b-9f0c-1a520eef44c1</value>
+        </globalProperty>
+
         <globalProperty>
             <property>rwandaemr.radiology.orderables.DX</property>
             <value>${concept.radiologyOrderablesDX.uuid}</value>
