@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rwandaemr.cytologyQueue",
+    "description": "Cytopathology and PBF requests, with where each is in the lab and payment status",
+    "label": "Cytology Queue",
+    "order": 121,
+    "extensions": [
+      {
+        "id": "rwandaemr.cytologyQueue.homepageLink",
+        "extensionPointId": "org.openmrs.referenceapplication.homepageLink",
+        "type": "link",
+        "label": "Cytology Queue",
+        "url": "rwandaemr/pathology/cytologyQueue.page",
+        "icon": "icon-beaker",
+        "order": 121,
+        "requiredPrivilege": "Task: rwandaemr.pathologyQueue"
+      }
+    ]
+  }
+]
