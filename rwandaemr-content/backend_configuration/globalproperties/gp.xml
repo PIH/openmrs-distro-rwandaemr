@@ -12,6 +12,12 @@
             <value>DX,CT,US</value>
         </globalProperty>
 
+        <!-- RWA-1132: new lab test orders send the patient to this Laboratory login location (same uuid at every site) -->
+        <globalProperty>
+            <property>rwandaemr.queue.laboratoryServicePoint</property>
+            <value>320a7c98-78f3-4e6b-9f0c-1a520eef44c1</value>
+        </globalProperty>
+
         <globalProperty>
             <property>rwandaemr.radiology.orderables.DX</property>
             <value>${concept.radiologyOrderablesDX.uuid}</value>
@@ -25,6 +31,26 @@
         <globalProperty>
             <property>rwandaemr.radiology.orderables.US</property>
             <value>${concept.radiologyOrderablesUS.uuid}</value>
+        </globalProperty>
+
+        <!-- Lab result SMS (RWA-1077): sent by lab staff with "Notify Patient" on the lab orders page.
+             It is sent through rbcmessaging, whose rbcmessaging.gateway (fdibiz or intouch) and gateway
+             credentials (rbcmessaging.mohpih.* or rbcmessaging.intouch.*) are set on each server, not here. -->
+        <globalProperty>
+            <property>rwandaemr.labNotification.enabled</property>
+            <value>true</value>
+        </globalProperty>
+
+        <globalProperty>
+            <!-- One SMS per completed order, without staff action. Off: lab staff notify the patient. -->
+            <property>rwandaemr.labNotification.autoSend</property>
+            <value>false</value>
+        </globalProperty>
+
+        <globalProperty>
+            <!-- {patientName}, {facility}, {orders}; the hospital name is added on a second line -->
+            <property>rwandaemr.labNotification.messageTemplate</property>
+            <value>{patientName}. Ibisubizo by'ibizamini byawe byabonetse. Wasubira aho muganga wagusuzumye akorera.</value>
         </globalProperty>
 
         <!-- PIH Apps -->
