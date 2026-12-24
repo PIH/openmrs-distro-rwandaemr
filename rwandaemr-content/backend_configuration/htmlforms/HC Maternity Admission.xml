@@ -250,92 +250,11 @@
         //setValue('dd1.value',duedate);
 
 
-        <!-- Gets due date, current date, and format -->
-        todaysTime = new Date();
-        todaysHour = 0
-        todaysMinute = 0
-        todaysSecond = 0
-        todaysYear = todaysTime.getFullYear()
-        todaysMonth = todaysTime.getMonth()
-        todaysDate = todaysTime.getDate()
-        var dda = getValue('dd.value');
-        //var dda = getValue('dd1.value');
-        //alert(mp);
-        var birthTime = new Date(dda);
-
-        birthYear = birthTime.getFullYear()
-        birthMonth = birthTime.getMonth()
-        birthDate = birthTime.getDate()
-        birthHour = 0
-        birthMinute = 0
-        birthSecond = 0
-
-        <!-- Adjusts for Leap Year Info -->
-        if ((birthYear / 4) == (Math.round(birthYear / 4))) {
-        countLeap = 29}
-        else {
-        countLeap = 28}
-
-        <!-- Calculate the days in the month -->
-        if (birthMonth == 2) {
-        countMonth = countLeap}
-        else {
-        if (birthMonth == 4) {
-        countMonth = 30}
-        else {
-        if (birthMonth == 6) {
-        countMonth = 30}
-        else {
-        if (birthMonth == 9) {
-        countMonth = 30}
-        else {
-        if (birthMonth == 11) {
-        countMonth = 30}
-        else {
-        countMonth = 31}}}}}
-        <!-- Doing the subtactions -->
-        if (birthMinute > todaysMinute) {
-        diffMinute = birthMinute - todaysMinute
-        calcHour = 0}
-        else {
-        diffMinute = birthMinute + 60 - todaysMinute
-        calcHour = -1}
-        if (birthHour > todaysHour) {
-        diffHour = birthHour - todaysHour + calcHour
-        calcDate = 0}
-        else {
-        diffHour = birthHour + 24 - todaysHour  + calcHour
-        calcDate = -1}
-        if (birthDate > todaysDate) {
-        diffDate = birthDate - todaysDate + calcDate
-        calcMonth = 0}
-        else {
-        diffDate = birthDate + countMonth - todaysDate  + calcDate
-        calcMonth = -1}
-        if (todaysMonth > birthMonth ) {
-        calcMonth = calcMonth +12}
-        diffMonth = birthMonth - todaysMonth + calcMonth
-
-        <!-- Making sure it all adds up correctly -->
-        if (diffMinute == 60) {
-        diffMinute = 0
-        diffHour = diffHour + 1}
-        if (diffHour == 24) {
-        diffHour = 0
-        diffDate = diffDate + 1}
-        if (diffDate == countMonth) {
-        diffDate = 0
-        diffMonth = diffMonth + 1}
-
-
-        diffWeek = Math.floor(diffDate / 7)
-        weekd=diffWeek+(diffMonth*4)
-        var weekls=36-weekd;
-
-        if (weekls &lt; 0){
-        weekls=0;
-        }
-        setValue('wkId.value',weekls);
+        // Gestational age: completed weeks since the LMP (mp is YYYY-MM-DD, which Date reads as UTC midnight)
+        var today = new Date();
+        var todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+        var daysSinceLmp = Math.round((todayUtc - new Date(mp).getTime()) / (1000 * 60 * 60 * 24));
+        setValue('wkId.value', Math.max(0, Math.floor(daysSinceLmp / 7)));
         //setValue('wkId1.value',weekls);
         // setValue('wkmsg.value',weekd);
         // $j('#wkmsg').text(' weeks left  ').css('color','red').css("font-weight","Bold");
